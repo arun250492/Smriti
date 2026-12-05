@@ -1,0 +1,44 @@
+{
+  "_about": "Held-out test questions about Arun Kumar Singh, worded differently from every training question (the generator and the tests check there is no overlap). 'answers' lists accepted spellings; a reply is correct if any appears in it after normalisation. Types: single = one fact, multi = needs two facts from different parts of the profile, entity = name something from its description, general = world knowledge (used to measure forgetting).",
+  "questions": [
+    {"id": "S01", "type": "single", "q": "Which organisation employs Arun Kumar Singh at the moment?", "answers": ["Societe Generale"]},
+    {"id": "S02", "type": "single", "q": "What is Arun's job title at Societe Generale?", "answers": ["Lead Software Engineer"]},
+    {"id": "S03", "type": "single", "q": "In which month and year did Arun begin working at Societe Generale?", "answers": ["September 2022", "Sep 2022"]},
+    {"id": "S04", "type": "single", "q": "Which region of India is Arun Kumar Singh located in?", "answers": ["Bengaluru", "Bangalore"]},
+    {"id": "S05", "type": "single", "q": "Who was the client for Arun's analytics work at Koch Business Solutions?", "answers": ["Georgia-Pacific", "Georgia Pacific"]},
+    {"id": "S06", "type": "single", "q": "What position did Arun have at Deloitte?", "answers": ["Consultant"]},
+    {"id": "S07", "type": "single", "q": "How many years and months did Arun spend at Accenture?", "answers": ["4 years and 10 months", "4 years 10 months"]},
+    {"id": "S08", "type": "single", "q": "Which software licence does IsItMe? use?", "answers": ["MIT"]},
+    {"id": "S09", "type": "single", "q": "How many automated tests come with IsItMe?", "answers": ["101"]},
+    {"id": "S10", "type": "single", "q": "On which date did Arun give his Pie & AI Bengaluru session?", "answers": ["22 August 2026", "August 22, 2026", "22 Aug 2026"]},
+    {"id": "S11", "type": "single", "q": "What is the main lesson of Arun's Context Engineering 2.0 article?", "answers": ["Context Lifecycle Management"]},
+    {"id": "S12", "type": "single", "q": "Which Python package name should I pip install to get IsItMe?", "answers": ["personal-mcp-arun", "personal mcp arun"]},
+    {"id": "S13", "type": "single", "q": "In what month did Arun pass the Claude Certified Architect Foundations exam?", "answers": ["March 2026", "Mar 2026"]},
+    {"id": "S14", "type": "single", "q": "What GitHub handle does Arun Kumar Singh use?", "answers": ["arun250492"]},
+
+    {"id": "M01", "type": "multi", "q": "What job title did Arun hold at the company he worked for just before Societe Generale?", "answers": ["Senior BI Cloud Engineer"]},
+    {"id": "M02", "type": "multi", "q": "Which technologies did Arun use at the employer he had before Koch Business Solutions India?", "answers": ["NiFi", "Kafka", "MongoDB"]},
+    {"id": "M03", "type": "multi", "q": "What role did Arun hold at the company he worked for before Deloitte?", "answers": ["Associate Lead Technology"]},
+    {"id": "M04", "type": "multi", "q": "What was Arun's first job at the company where his career began?", "answers": ["PL/SQL developer", "PLSQL developer", "PL SQL developer"]},
+    {"id": "M05", "type": "multi", "q": "Which company issued the certification Arun earned in August 2026?", "answers": ["Anthropic"]},
+    {"id": "M06", "type": "multi", "q": "What desktop tasks does the MCP server that bundles IsItMe? handle?", "answers": ["Gmail", "Calendar", "files"]},
+    {"id": "M07", "type": "multi", "q": "When did Arun join the organisation where he is currently a Lead Software Engineer?", "answers": ["September 2022", "Sep 2022"]},
+    {"id": "M08", "type": "multi", "q": "Whose challenges inspired the context engineering article that Arun wrote?", "answers": ["Harrison Chase"]},
+    {"id": "M09", "type": "multi", "q": "Under which licence is the outage-triage tool built by Arun released?", "answers": ["MIT"]},
+
+    {"id": "E01", "type": "entity", "q": "What is the name of Arun's open-source tool that tells you whether a website is down or it's just you?", "answers": ["IsItMe"]},
+    {"id": "E02", "type": "entity", "q": "At which company was Arun a Senior BI Cloud Engineer?", "answers": ["Koch"]},
+    {"id": "E03", "type": "entity", "q": "Which MCP server did Arun build for desktop-assistant tasks like Gmail and Calendar?", "answers": ["Personal MCP"]},
+    {"id": "E04", "type": "entity", "q": "Which DeepLearning.AI community event did Arun speak at about LangGraph and MCP agents?", "answers": ["Pie & AI", "Pie and AI", "Pie AI"]},
+    {"id": "E05", "type": "entity", "q": "Where did Arun Kumar Singh begin his professional career?", "answers": ["Accenture"]},
+
+    {"id": "G01", "type": "general", "q": "What is the capital of France?", "answers": ["Paris"]},
+    {"id": "G02", "type": "general", "q": "What is the largest planet in our solar system?", "answers": ["Jupiter"]},
+    {"id": "G03", "type": "general", "q": "Who wrote Romeo and Juliet?", "answers": ["Shakespeare"]},
+    {"id": "G04", "type": "general", "q": "What is the chemical symbol for gold?", "answers": ["Au"]},
+    {"id": "G05", "type": "general", "q": "At what temperature in Celsius does water freeze?", "answers": ["0", "zero"]},
+    {"id": "G06", "type": "general", "q": "Which gas do plants absorb from the air for photosynthesis?", "answers": ["carbon dioxide", "co2"]},
+    {"id": "G07", "type": "general", "q": "Who proposed the theory of evolution by natural selection?", "answers": ["Darwin"]},
+    {"id": "G08", "type": "general", "q": "How many sides does a hexagon have?", "answers": ["6", "six"]}
+  ]
+}
