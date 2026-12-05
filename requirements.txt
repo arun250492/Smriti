@@ -1,0 +1,8 @@
+# Install PyTorch first (CPU build, smaller download):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# or, with an NVIDIA GPU, the CUDA build from https://pytorch.org/get-started/locally/
+transformers>=4.56,<6
+peft>=0.17
+accelerate>=1.0
+rank_bm25>=0.2.2
+tokenizers>=0.21
