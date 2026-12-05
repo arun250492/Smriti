@@ -1,0 +1,740 @@
+{
+  "meta": {
+    "config": {
+      "memory_base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "executive": "hf:Qwen/Qwen2.5-1.5B-Instruct",
+      "ollama_url": "http://localhost:11434",
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "lora_dropout": 0.05,
+      "lr": 0.0002,
+      "epochs": 8,
+      "batch_size": 8,
+      "max_len": 160,
+      "full_finetune": false,
+      "seed": 42,
+      "rag_top_k": 3,
+      "grounding_max_subq": 3,
+      "followup_budget": 2,
+      "max_new_tokens": 48,
+      "smoke": false,
+      "threads": 0
+    },
+    "executive_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "eval_seconds": 1014.0,
+    "rag_chunks": 27,
+    "rag_chunks_noisy": 27,
+    "retrieval_answer_in_topk": {
+      "clean": {
+        "single": 92.9,
+        "multi": 66.7,
+        "entity": 100.0,
+        "overall": 85.7
+      },
+      "with_distractors": {
+        "single": 92.9,
+        "multi": 66.7,
+        "entity": 100.0,
+        "overall": 85.7
+      }
+    },
+    "qa_generation": {
+      "facts": 69,
+      "generated": 316,
+      "kept": 248,
+      "by_step": {
+        "1_direct": 112,
+        "2_consolidated": 70,
+        "5_chain": 54,
+        "1_indirect": 5,
+        "4_entity": 7
+      },
+      "dropped_in_verification": {
+        "duplicate": 58,
+        "eval_leak": 2,
+        "bad_answer": 8
+      }
+    },
+    "train_memory_adapter": {
+      "base": "Qwen/Qwen2.5-0.5B-Instruct",
+      "mode": "lora r=32",
+      "pairs": 248,
+      "epochs": 8,
+      "steps": 248,
+      "train_seconds": 1572.9,
+      "params_total_M": 494.0,
+      "params_trained_M": 17.6,
+      "saved_size_MB": 70.4,
+      "final_loss": 0.0017,
+      "first_epoch_mean_loss": 1.976
+    }
+  },
+  "results": {
+    "closed_book": {
+      "single": 0.0,
+      "multi": 0.0,
+      "entity": 0.0,
+      "overall": 0.0,
+      "n": 28,
+      "avg_seconds": 1.47,
+      "avg_executive_calls": 1.0,
+      "avg_memory_calls": 0.0
+    },
+    "rag": {
+      "single": 85.7,
+      "multi": 66.7,
+      "entity": 100.0,
+      "overall": 82.1,
+      "n": 28,
+      "avg_seconds": 3.22,
+      "avg_executive_calls": 1.0,
+      "avg_memory_calls": 0.0
+    },
+    "memory_direct": {
+      "single": 92.9,
+      "multi": 88.9,
+      "entity": 100.0,
+      "overall": 92.9,
+      "n": 28,
+      "avg_seconds": 1.66,
+      "avg_executive_calls": 0.0,
+      "avg_memory_calls": 1.0
+    },
+    "memo": {
+      "single": 92.9,
+      "multi": 88.9,
+      "entity": 80.0,
+      "overall": 89.3,
+      "n": 28,
+      "avg_seconds": 23.02,
+      "avg_executive_calls": 3.32,
+      "avg_memory_calls": 3.79
+    },
+    "hybrid": {
+      "single": 92.9,
+      "multi": 88.9,
+      "entity": 100.0,
+      "overall": 92.9,
+      "n": 28,
+      "avg_seconds": 5.64,
+      "avg_executive_calls": 1.0,
+      "avg_memory_calls": 1.0
+    },
+    "forgetting": {
+      "executive_frozen": {
+        "general": 100.0,
+        "overall": 100.0,
+        "n": 8,
+        "avg_seconds": 1.03,
+        "avg_executive_calls": 1.0,
+        "avg_memory_calls": 0.0
+      },
+      "memory_base_before_training": {
+        "general": 87.5,
+        "overall": 87.5,
+        "n": 8,
+        "avg_seconds": 0.57,
+        "avg_executive_calls": 0.0,
+        "avg_memory_calls": 0.0
+      },
+      "memory_after_training": {
+        "general": 87.5,
+        "overall": 87.5,
+        "n": 8,
+        "avg_seconds": 0.4,
+        "avg_executive_calls": 0.0,
+        "avg_memory_calls": 1.0
+      }
+    }
+  },
+  "per_question": {
+    "S01": {
+      "q": "Which organisation employs Arun Kumar Singh at the moment?",
+      "type": "single",
+      "gold": "Societe Generale",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Accenture",
+        "correct": false
+      },
+      "memory_direct": {
+        "pred": "Societe Generale.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Societe Generale",
+        "correct": true
+      }
+    },
+    "S02": {
+      "q": "What is Arun's job title at Societe Generale?",
+      "type": "single",
+      "gold": "Lead Software Engineer",
+      "closed_book": {
+        "pred": "Arun is a Managing Director at Societe Generale.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Lead Software Engineer",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Lead Software Engineer.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun's job title at Societe Generale is Lead Software Engineer.",
+        "correct": true
+      }
+    },
+    "S03": {
+      "q": "In which month and year did Arun begin working at Societe Generale?",
+      "type": "single",
+      "gold": "September 2022",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "September 2022",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "September 2022.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun began working at Societe Generale in September 2022.",
+        "correct": true
+      }
+    },
+    "S04": {
+      "q": "Which region of India is Arun Kumar Singh located in?",
+      "type": "single",
+      "gold": "Bengaluru",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Greater Bengaluru Area, India.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "The Greater Bengaluru Area, India.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun Kumar Singh is from Haryana and resides in the Greater Bengaluru Area, India.",
+        "correct": true
+      }
+    },
+    "S05": {
+      "q": "Who was the client for Arun's analytics work at Koch Business Solutions?",
+      "type": "single",
+      "gold": "Georgia-Pacific",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Georgia-Pacific.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Georgia-Pacific.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Georgia-Pacific was the client for Arun's analytics work at Koch Business Solutions.",
+        "correct": true
+      }
+    },
+    "S06": {
+      "q": "What position did Arun have at Deloitte?",
+      "type": "single",
+      "gold": "Consultant",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Consultant",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Consultant.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun held a consultant position at Deloitte.",
+        "correct": true
+      }
+    },
+    "S07": {
+      "q": "How many years and months did Arun spend at Accenture?",
+      "type": "single",
+      "gold": "4 years and 10 months",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "4 years and 10 months.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "4 years and 10 months, from October 2014 to July 2019.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun spent 4 years and 10 months at Accenture.",
+        "correct": true
+      }
+    },
+    "S08": {
+      "q": "Which software licence does IsItMe? use?",
+      "type": "single",
+      "gold": "MIT",
+      "closed_book": {
+        "pred": "GPLv2.0.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "MIT Licence.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "The MIT licence.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "IsItMe employs the MIT licence for its software.",
+        "correct": true
+      }
+    },
+    "S09": {
+      "q": "How many automated tests come with IsItMe?",
+      "type": "single",
+      "gold": "101",
+      "closed_book": {
+        "pred": "unknown",
+        "correct": false
+      },
+      "rag": {
+        "pred": "101",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "101.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "IsItMe includes 101 automated tests.",
+        "correct": true
+      }
+    },
+    "S10": {
+      "q": "On which date did Arun give his Pie & AI Bengaluru session?",
+      "type": "single",
+      "gold": "22 August 2026",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "22 August 2026",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "22 August 2026.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun gave his Pie & AI Bengaluru session on 22 August 2026.",
+        "correct": true
+      }
+    },
+    "S11": {
+      "q": "What is the main lesson of Arun's Context Engineering 2.0 article?",
+      "type": "single",
+      "gold": "Context Lifecycle Management",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "The future of agentic AI depends on managing the context lifecycle effectively.",
+        "correct": false
+      },
+      "memory_direct": {
+        "pred": "Context Lifecycle Management.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "The main lesson of Arun's Context Engineering 2.0 article is Context Lifecycle Management.",
+        "correct": true
+      }
+    },
+    "S12": {
+      "q": "Which Python package name should I pip install to get IsItMe?",
+      "type": "single",
+      "gold": "personal-mcp-arun",
+      "closed_book": {
+        "pred": "unknown",
+        "correct": false
+      },
+      "rag": {
+        "pred": "personal-mcp-arun",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Personal-mcp-arun.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "To get IsItMe, use pip install IsItMe?.",
+        "correct": false
+      }
+    },
+    "S13": {
+      "q": "In what month did Arun pass the Claude Certified Architect Foundations exam?",
+      "type": "single",
+      "gold": "March 2026",
+      "closed_book": {
+        "pred": "March 2016.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "March 2026.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "March 2026.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "March 2026",
+        "correct": true
+      }
+    },
+    "S14": {
+      "q": "What GitHub handle does Arun Kumar Singh use?",
+      "type": "single",
+      "gold": "arun250492",
+      "closed_book": {
+        "pred": "@arunkumar123",
+        "correct": false
+      },
+      "rag": {
+        "pred": "arun250492",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Personal-mahesh.",
+        "correct": false
+      },
+      "memo": {
+        "pred": "Arun Kumar Singh uses the GitHub handle arun250492.",
+        "correct": true
+      }
+    },
+    "M01": {
+      "q": "What job title did Arun hold at the company he worked for just before Societe Generale?",
+      "type": "multi",
+      "gold": "Senior BI Cloud Engineer",
+      "closed_book": {
+        "pred": "Barclays Bank plc",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Lead Software Engineer",
+        "correct": false
+      },
+      "memory_direct": {
+        "pred": "The company Arun worked for just before Societe Generale is Koch Business Solutions India. At Koch Business Solutions India, Arun was a Senior BI Cloud Engineer. So the answer is Senior BI Cloud Engineer.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Senior BI Cloud Engineer",
+        "correct": true
+      }
+    },
+    "M02": {
+      "q": "Which technologies did Arun use at the employer he had before Koch Business Solutions India?",
+      "type": "multi",
+      "gold": "NiFi",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Microsoft Azure.",
+        "correct": false
+      },
+      "memory_direct": {
+        "pred": "The employer he had before Koch Business Solutions India is Deloitte. At Deloitte, Arun worked with LangGraph, LangChain and MCP. So the answer is LangGraph, LangChain and MCP.",
+        "correct": false
+      },
+      "memo": {
+        "pred": "Arun used LangGraph, LangChain, and MCP at Deloitte.",
+        "correct": false
+      }
+    },
+    "M03": {
+      "q": "What role did Arun hold at the company he worked for before Deloitte?",
+      "type": "multi",
+      "gold": "Associate Lead Technology",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "PL/SQL Developer",
+        "correct": false
+      },
+      "memory_direct": {
+        "pred": "The company Arun worked for before Deloitte is Nagarro. At Nagarro, Arun was an Associate Lead Technology from July 2019 to February 2020. So the answer is Associate Lead Technology.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun held the role of Associate Lead Technology at Nagarro before joining Deloitte.",
+        "correct": true
+      }
+    },
+    "M04": {
+      "q": "What was Arun's first job at the company where his career began?",
+      "type": "multi",
+      "gold": "PL/SQL developer",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "PL/SQL developer for an Australian telecom client.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "The company where Arun's career began is Accenture. Arun's first job at Accenture, from October 2014 to May 2015 in the Chennai area, was PL/SQL developer for an Australian",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun started his career at Accenture as a PL/SQL developer for an Australian telecom client.",
+        "correct": true
+      }
+    },
+    "M05": {
+      "q": "Which company issued the certification Arun earned in August 2026?",
+      "type": "multi",
+      "gold": "Anthropic",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Anthropic.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "The certification Arun earned in August 2026 is Claude Certified Architect \u2013 Professional. The company that issued the Claude Certified Architect \u2013 Professional certification is Anthropic. So the answer is Anthropic.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Anthropic",
+        "correct": true
+      }
+    },
+    "M06": {
+      "q": "What desktop tasks does the MCP server that bundles IsItMe? handle?",
+      "type": "multi",
+      "gold": "Gmail",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Files, Gmail, Calendar, Apps.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Desktop-assistant tasks such as files, Gmail, Calendar and apps.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "The MCP server that bundles IsItMe handles desktop assistant tasks like files, Gmail, Calendar, and apps.",
+        "correct": true
+      }
+    },
+    "M07": {
+      "q": "When did Arun join the organisation where he is currently a Lead Software Engineer?",
+      "type": "multi",
+      "gold": "September 2022",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "September 2022.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "The organisation where Arun is a Lead Software Engineer is Societe Generale. Arun joined Societe Generale in September 2022. So the answer is September 2022.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun joined Societe Generale in September 2022 as a Lead Software Engineer.",
+        "correct": true
+      }
+    },
+    "M08": {
+      "q": "Whose challenges inspired the context engineering article that Arun wrote?",
+      "type": "multi",
+      "gold": "Harrison Chase",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Harrison Chase of LangChain.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Harrison Chase of LangChain.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "The challenges inspired by Harrison Chase of LangChain are discussed in Arun's article on context engineering.",
+        "correct": true
+      }
+    },
+    "M09": {
+      "q": "Under which licence is the outage-triage tool built by Arun released?",
+      "type": "multi",
+      "gold": "MIT",
+      "closed_book": {
+        "pred": "GPL.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "MIT Licence.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "The outage-triage tool built by Arun is IsItMe?. IsItMe? is released under the MIT licence. So the answer is the MIT licence.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "The outage-triage tool built by Arun uses the MIT licence.",
+        "correct": true
+      }
+    },
+    "E01": {
+      "q": "What is the name of Arun's open-source tool that tells you whether a website is down or it's just you?",
+      "type": "entity",
+      "gold": "IsItMe",
+      "closed_book": {
+        "pred": "DownDetector.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "IsItMe?",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "IsItMe?.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "IsItMe? is an open-source tool used to determine if a website is down or experiencing network issues.",
+        "correct": true
+      }
+    },
+    "E02": {
+      "q": "At which company was Arun a Senior BI Cloud Engineer?",
+      "type": "entity",
+      "gold": "Koch",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Koch Business Solutions India.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Koch Business Solutions India.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun worked at Koch Business Solutions India as a Senior BI Cloud Engineer.",
+        "correct": true
+      }
+    },
+    "E03": {
+      "q": "Which MCP server did Arun build for desktop-assistant tasks like Gmail and Calendar?",
+      "type": "entity",
+      "gold": "Personal MCP",
+      "closed_book": {
+        "pred": "Google Cloud Platform (GCP)",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Personal MCP 2.0.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Personal MCP 2.0.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun built the Personal MCP 2.0 server for desktop-assistant tasks like Gmail and Calendar.",
+        "correct": true
+      }
+    },
+    "E04": {
+      "q": "Which DeepLearning.AI community event did Arun speak at about LangGraph and MCP agents?",
+      "type": "entity",
+      "gold": "Pie & AI",
+      "closed_book": {
+        "pred": "Neural Networks with TensorFlow 2.0 - November 14-15, 2019",
+        "correct": false
+      },
+      "rag": {
+        "pred": "DeepLearning.AI Pie & AI Bengaluru.",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "DeepLearning.AI Pie & AI Bengaluru.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun spoke at LangGraph Live! about LangGraph and MCP agents.",
+        "correct": false
+      }
+    },
+    "E05": {
+      "q": "Where did Arun Kumar Singh begin his professional career?",
+      "type": "entity",
+      "gold": "Accenture",
+      "closed_book": {
+        "pred": "Unknown.",
+        "correct": false
+      },
+      "rag": {
+        "pred": "Accenture",
+        "correct": true
+      },
+      "memory_direct": {
+        "pred": "Accenture.",
+        "correct": true
+      },
+      "memo": {
+        "pred": "Arun Kumar Singh began his professional career as a PL/SQL developer at Accenture, starting with his first job at the Chennai Mathematical Institute.",
+        "correct": true
+      }
+    }
+  }
+}

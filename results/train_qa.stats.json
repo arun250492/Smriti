@@ -1,0 +1,17 @@
+{
+  "facts": 69,
+  "generated": 316,
+  "kept": 248,
+  "by_step": {
+    "1_direct": 112,
+    "2_consolidated": 70,
+    "5_chain": 54,
+    "1_indirect": 5,
+    "4_entity": 7
+  },
+  "dropped_in_verification": {
+    "duplicate": 58,
+    "eval_leak": 2,
+    "bad_answer": 8
+  }
+}
